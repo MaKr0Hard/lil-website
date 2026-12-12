@@ -5,6 +5,19 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+enum methods {
+	OPTIONS,
+	GET,
+	POST,
+	PUT,
+	PATCH,
+	DELETE
+};
+
+int examinate_request(char* request) {
+	
+}
+
 int send_better_response (int client, int code, char* content_type, char* body) {
 	char handshake[35];
         snprintf(handshake, sizeof(handshake), "HTTP/1.1 %d OK \r\n", code);
@@ -44,22 +57,14 @@ int main (void) {
 		int client = accept( server, NULL, NULL);
 		char request[4096];
 		recv(client, request, sizeof(request), 0);
+		printf("Recieved request : %s\n", request);
 
-		/*const char response[] = 
-			"HTTP/1.1 200 OK\r\n"
-			"Content-Type: text/html\r\n"
-			"Content-Length: 12\r\n"
-			"Connexion: close\r\n\r\n"
-			"Hello, world";
-		send(client, response, sizeof(response) - 1, 0);
-
-		close(client);*/
 		char content[] = 
 			"<html>"
 			"<head></head>"
 			"<body>"
-			"Hello"
-			"<button> Click <b> ME ! </b> </button>"
+			"<p>Hello, hi</p>"
+			"<p><button> Click <b> ME ! </b> </button></p>"
 			"</body>"
 			"</html>";
 		send_better_response(client, 200, "text/html", content);

@@ -18,10 +18,14 @@ int send_better_response (int client, int code, char* content_type, char* body) 
 
 	long sizeof_crap = sizeof(handshake) + sizeof(content_type_send) + sizeof(content_length) + strlen("Connexion: close\r\n\r\n") + strlen(body);
 	char* response = (char *)malloc(sizeof(handshake) + sizeof(content_type_send) + sizeof(content_length) + strlen("Connexion: close\r\n\r\n") + strlen(body));
-	if (response == NULL) return 1;
+	if (response == NULL) {
+		free(response);
+		return 1;
+	}
 	snprintf(response, sizeof_crap, "%s%s%s%s%s", handshake, content_type_send, content_length, "Connexion: close\r\n\r\n", body);
 
-	send(client, response, strlen(response) - 1, 0);
+	send(client, response, strlen(response), 0);
+	free(response);
 	return 0;
 }
 
@@ -41,7 +45,7 @@ int main (void) {
 		char request[4096];
 		recv(client, request, sizeof(request), 0);
 
-		const char response[] = 
+		/*const char response[] = 
 			"HTTP/1.1 200 OK\r\n"
 			"Content-Type: text/html\r\n"
 			"Content-Length: 12\r\n"
@@ -49,7 +53,16 @@ int main (void) {
 			"Hello, world";
 		send(client, response, sizeof(response) - 1, 0);
 
-		close(client);
+		close(client);*/
+		char content[] = 
+			"<html>"
+			"<head></head>"
+			"<body>"
+			"Hello"
+			"<button> Click <b> ME ! </b> </button>"
+			"</body>"
+			"</html>";
+		send_better_response(client, 200, "text/html", content);
 	}
 	close(server);
 }

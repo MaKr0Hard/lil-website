@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int send_better_response (int code, char* content_type, char* body) {
+int send_better_response (int client, int code, char* content_type, char* body) {
 	char handshake[35];
         snprintf(handshake, sizeof(handshake), "HTTP/1.1 %d OK \r\n", code);
 
@@ -21,6 +21,7 @@ int send_better_response (int code, char* content_type, char* body) {
 	if (response == NULL) return 1;
 	snprintf(response, sizeof_crap, "%s%s%s%s%s", handshake, content_type_send, content_length, "Connexion: close\r\n\r\n", body);
 
+	send(client, response, strlen(response) - 1, 0);
 	return 0;
 }
 

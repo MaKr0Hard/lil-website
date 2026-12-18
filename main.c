@@ -60,7 +60,7 @@ int main (void) {
 		recv(client, request, sizeof(request), 0);
 		printf("Recieved request : %s\n", request);
 		RequestInfo info = examinate_request(request);
-		if ((info.method == GET) && (info.path = "/")) {
+		if ((info.method == GET) && (strcmp(info.path, "/") == 0)) {
 			char content[] =
 				"<html>"
 				"<head></head>"
@@ -70,7 +70,7 @@ int main (void) {
 				"</body>"
 				"</html>";
 			send_better_response(client, 200, "text/html", content);
-		} else if ((info.method == GET) && (info.path = "/about")) {
+		} else if ((info.method == GET) && (strcmp(info.path, "/about") == 0)) {
 			char content[] =
 				"<html>"
 				"<head></head>"

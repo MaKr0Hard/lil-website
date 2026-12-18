@@ -4,8 +4,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <makr0hard/makr0hard-web.h>
 
-enum methods {
+/*enum methods {
 	OPTIONS,
 	GET,
 	POST,
@@ -40,7 +41,7 @@ int send_better_response (int client, int code, char* content_type, char* body) 
 	send(client, response, strlen(response), 0);
 	free(response);
 	return 0;
-}
+}*/
 
 int main (void) {
 	int server = socket (AF_INET, SOCK_STREAM, 0);
@@ -58,16 +59,29 @@ int main (void) {
 		char request[4096];
 		recv(client, request, sizeof(request), 0);
 		printf("Recieved request : %s\n", request);
-
-		char content[] = 
-			"<html>"
-			"<head></head>"
-			"<body>"
-			"<p>Hello, hi</p>"
-			"<p><button> Click <b> ME ! </b> </button></p>"
-			"</body>"
-			"</html>";
-		send_better_response(client, 200, "text/html", content);
+		RequestInfo info = examinate_request(request);
+		if ((info.method == GET) && (info.path = "/")) {
+			char content[] =
+				"<html>"
+				"<head></head>"
+				"<body>"
+				"<p>Hello, hi</p>"
+				"<p><button> Click <b> ME ! </b> </button></p>"
+				"</body>"
+				"</html>";
+			send_better_response(client, 200, "text/html", content);
+		} else if ((info.method == GET) && (info.path = "/about")) {
+			char content[] =
+				"<html>"
+				"<head></head>"
+				"<body>"
+				"Hi, I'm MaKr0Hard"
+				"</body>"
+				"</html>";
+			send_better_response(client, 200, "text/html", content);
+		} else {
+			send_better_response(client, 404, "text/plain", "404 - Not found");
+		}
 	}
 	close(server);
 }

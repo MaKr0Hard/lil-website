@@ -57,12 +57,12 @@ int main (void) {
 				"</body>"
 				"</html>";
 			send_better_response(client, 200, "text/html", content, "OK");
-		} else if (strcmp(info.path, "/flashbang.html") == 0) {
+		} else if (strcmp(info.path, "/flashbang") == 0) {
 			char* content = file_contents("flashbang.html");
 			send_better_response(client, 200, "text/html", content, "OK");
 			free(content);
 		} else if (strcmp(info.path, "/styles/flashbang.css") == 0) {
-			char* content = file_contents("/styles/flashbang.css");
+			char* content = file_contents("styles/flashbang.css");
 			send_better_response(client, 200, "text/css", content, "OK");
 			free(content);
 		} else {
